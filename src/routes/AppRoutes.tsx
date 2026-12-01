@@ -3,7 +3,6 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate,
 } from "react-router-dom";
 
 import AuthLayout from "../layouts/AuthLayout";
@@ -12,7 +11,8 @@ import LoginPage from "../features/auth/LoginPage";
 import VerifyEmailPage from "../features/auth/VerifyEmailPage";
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardPage from "../pages/DashboardPage";
-
+import ProfilePage from "../features/profile/ProfilePage";
+import InboxPage from "../features/messages/InboxPage";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -26,10 +26,9 @@ function AppRoutes() {
 
         {/* Protected Pages */}
         <Route element={<ProtectedRoute />}>
-          <Route
-            path="/dashboard"
-            element={<DashboardPage />}
-          />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/inbox" element={<InboxPage />} />
         </Route>
 
         {/* Default Route */}

@@ -1,52 +1,38 @@
 
 import api from "../../api/axios";
+import type { User } from "./auth.types";
 
+// Get Current User Response
+export interface GetCurrentUserResponse {
+  success: boolean;
+  data: User;
+}
+
+// Register
 export interface RegisterData {
   name: string;
   email: string;
   password: string;
+  age?: number;
 }
 
 export interface RegisterResponse {
   success: boolean;
   message: string;
-  user?: {
-    id: string;
-    name: string;
-    email: string;
-    isVerified: boolean;
-  };
 }
 
-export const registerUser = async (
-  data: RegisterData
-): Promise<RegisterResponse> => {
-  const response = await api.post<RegisterResponse>(
-    "/auth/register",
-    data
-  );
-
-  return response.data;
-};
-
-
+// Verify Email
 export interface VerifyEmailData {
   email: string;
   otp: string;
 }
 
-export const verifyEmail = async (
-  data: VerifyEmailData
-): Promise<RegisterResponse> => {
-  const response = await api.post<RegisterResponse>(
-    "/auth/verify-email",
-    data
-  );
+export interface VerifyEmailResponse {
+  success: boolean;
+  message: string;
+}
 
-  return response.data;
-};
-
-
+// Login
 export interface LoginData {
   email: string;
   password: string;
@@ -64,14 +50,78 @@ export interface LoginResponse {
   };
 }
 
+// API Functions
+
+export const registerUser = async (
+  data: RegisterData
+): Promise<RegisterResponse> => {
+  const response = await api.post<RegisterResponse>("/auth/register", data);
+  return response.data;
+};
+
+export const verifyEmail = async (
+  data: VerifyEmailData
+): Promise<VerifyEmailResponse> => {
+  const response = await api.post<VerifyEmailResponse>(
+    "/auth/verify-email",
+    data
+  );
+  return response.data;
+};
+
 export const loginUser = async (
   data: LoginData
 ): Promise<LoginResponse> => {
-  const response = await api.post<LoginResponse>(
-    "/auth/login",
+  const response = await api.post<LoginResponse>("/auth/login", data);
+  return response.data;
+};
+
+export const getCurrentUser =
+  async (): Promise<GetCurrentUserResponse> => {
+    const response = await api.get<GetCurrentUserResponse>("/auth/me");
+    return response.data;
+  };
+
+  export interface UpdateProfileData {
+  name?: string;
+  age?: number;
+}
+
+export interface UpdateProfileResponse {
+  success: boolean;
+  message: string;
+  data: User;
+}
+
+export const updateProfile = async (
+  data: UpdateProfileData
+): Promise<UpdateProfileResponse> => {
+  const response = await api.patch<UpdateProfileResponse>(
+    "/auth/profile",
     data
   );
 
   return response.data;
 };
 
+
+export interface UploadProfilePictureResponse {
+  success: boolean;
+  message: string;
+  user: User;
+}
+
+export const uploadProfilePicture = async (
+  file: File
+): Promise<UploadProfilePictureResponse> => {
+  const formData = new FormData();
+
+  formData.append("profilePicture", file);
+
+  const response = await api.post<UploadProfilePictureResponse>(
+    "/auth/profile-picture",
+    formData
+  );
+
+  return response.data;
+};

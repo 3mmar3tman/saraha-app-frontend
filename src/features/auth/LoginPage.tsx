@@ -42,11 +42,17 @@ function LoginPage() {
 
       // Save user and token in Redux
       dispatch(
-        setCredentials({
-          user: response.user,
-          token: response.token,
-        })
-      );
+  setCredentials({
+    user: {
+      _id: response.user.id,
+      name: response.user.name,
+      email: response.user.email,
+      isVerified: response.user.isVerified,
+      profilePicture: null,
+    },
+    token: response.token,
+  })
+);
 
       toast.success(response.message);
 

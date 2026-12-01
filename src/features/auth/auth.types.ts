@@ -4,8 +4,10 @@ export interface User {
   name: string;
   email: string;
   age?: number;
-  profilePicture?: string;
+  profilePicture: string | null;
   isVerified: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface AuthState {
