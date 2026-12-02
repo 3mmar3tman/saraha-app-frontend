@@ -3,11 +3,21 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { LockKeyhole, Loader2 } from "lucide-react";
+import {
+  LockKeyhole,
+  Loader2,
+  ShieldCheck,
+  LogOut,
+} from "lucide-react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import { useAppDispatch } from "../../app/hooks";
+import { logout } from "../auth/authSlice";
 
 import {
   changePassword,
+  logoutAllDevices,
   type ChangePasswordData,
 } from "../auth/auth.api";
 
@@ -36,6 +46,10 @@ type PasswordFormData = z.infer<typeof passwordSchema>;
 
 const SettingsPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoggingOutAll, setIsLoggingOutAll] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -46,6 +60,7 @@ const SettingsPage = () => {
     resolver: zodResolver(passwordSchema),
   });
 
+  // Change Password
   const onSubmit = async (data: ChangePasswordData) => {
     try {
       setIsSubmitting(true);
@@ -63,17 +78,42 @@ const SettingsPage = () => {
     }
   };
 
+  // Logout from All Devices
+  const handleLogoutAllDevices = async () => {
+    try {
+      setIsLoggingOutAll(true);
+
+      const response = await logoutAllDevices();
+
+      localStorage.removeItem("saraha_token");
+      dispatch(logout());
+
+      toast.success(response.message);
+      navigate("/login", { replace: true });
+    } catch (error: any) {
+      toast.error(
+        error.response?.data?.message ||
+          "Failed to logout from all devices"
+      );
+    } finally {
+      setIsLoggingOutAll(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-3xl space-y-8">
+      {/* Page Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
           Settings
         </h1>
+
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
           Manage your account security and preferences.
         </p>
       </div>
 
+      {/* Change Password */}
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
         <div className="mb-6 flex items-center gap-3">
           <div className="rounded-xl bg-indigo-100 p-3 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
@@ -84,6 +124,7 @@ const SettingsPage = () => {
             <h2 className="font-semibold text-gray-900 dark:text-white">
               Change Password
             </h2>
+
             <p className="text-sm text-gray-500 dark:text-gray-400">
               Update your account password.
             </p>
@@ -143,6 +184,57 @@ const SettingsPage = () => {
             )}
           </button>
         </form>
+      </section>
+
+      {/* Account Security */}
+      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+        <div className="mb-6 flex items-center gap-3">
+          <div className="rounded-xl bg-emerald-100 p-3 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400">
+            <ShieldCheck size={22} />
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-gray-900 dark:text-white">
+              Account Security
+            </h2>
+
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Manage your active sessions and account security.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="font-medium text-gray-900 dark:text-white">
+              Logout from all devices
+            </h3>
+
+            <p className="mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
+              Sign out of your account on all devices. You will need to
+              login again to continue.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLogoutAllDevices}
+            disabled={isLoggingOutAll}
+            className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-red-300 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-500/40 dark:text-red-400 dark:hover:bg-red-500/10"
+          >
+            {isLoggingOutAll ? (
+              <>
+                <Loader2 size={18} className="animate-spin" />
+                Logging out...
+              </>
+            ) : (
+              <>
+                <LogOut size={18} />
+                Logout all devices
+              </>
+            )}
+          </button>
+        </div>
       </section>
     </div>
   );

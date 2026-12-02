@@ -127,6 +127,19 @@ export const changePassword = async (
   return response.data;
 };
 
+// Logout from All Devices
+export interface LogoutAllDevicesResponse {
+  success: boolean;
+  message: string;
+}
+
+export const logoutAllDevices = async (): Promise<LogoutAllDevicesResponse> => {
+  const response = await api.post<LogoutAllDevicesResponse>(
+    "/auth/logout-all-devices"
+  );
+
+  return response.data;
+};
 export interface UploadProfilePictureResponse {
   success: boolean;
   message: string;

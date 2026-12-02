@@ -159,3 +159,25 @@ export const searchUsers = async (
 
   return response.data;
 };
+
+
+export interface MessageActivityItem {
+  _id: string;
+  count: number;
+}
+
+export interface MessageActivityResponse {
+  success: boolean;
+  data: {
+    received: MessageActivityItem[];
+    sent: MessageActivityItem[];
+  };
+}
+
+export const getMessageActivity = async (): Promise<MessageActivityResponse> => {
+  const response = await api.get<MessageActivityResponse>(
+    "/messages/activity"
+  );
+
+  return response.data;
+};
