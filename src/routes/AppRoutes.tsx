@@ -13,6 +13,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import DashboardPage from "../pages/DashboardPage";
 import ProfilePage from "../features/profile/ProfilePage";
 import InboxPage from "../features/messages/InboxPage";
+import SentMessagesPage from "../features/messages/SentMessagesPage";
+import SendMessagePage from "../features/messages/SendMessagePage";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -29,6 +31,8 @@ function AppRoutes() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/inbox" element={<InboxPage />} />
+            <Route path="/sent-messages" element={<SentMessagesPage />} />
+            <Route path="/send-message" element={<SendMessagePage />} />
         </Route>
 
         {/* Default Route */}

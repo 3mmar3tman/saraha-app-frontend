@@ -1,12 +1,15 @@
 
+import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { logout } from "../../features/auth/authSlice";
+import { getUnreadMessagesCount } from "../../features/messages/messages.api";
 
 import {
   LayoutDashboard,
   Inbox,
   Send,
+  MessageSquarePlus,
   UserRound,
   Settings,
   MessageCircle,
@@ -25,6 +28,7 @@ const navItems = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
   { label: "Inbox", icon: Inbox, path: "/inbox" },
   { label: "Sent Messages", icon: Send, path: "/sent-messages" },
+  { label: "Send Message", icon: MessageSquarePlus, path: "/send-message" },
   { label: "Profile", icon: UserRound, path: "/profile" },
   { label: "Settings", icon: Settings, path: "/settings" },
 ];
@@ -38,6 +42,37 @@ const DashboardLayout = ({
   const navigate = useNavigate();
 
   const user = useAppSelector((state) => state.auth.user);
+
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      try {
+        const response = await getUnreadMessagesCount();
+        setUnreadCount(response.unreadCount);
+      } catch {
+        // Keep the current count if the request fails.
+      }
+    };
+
+    const handleUnreadCountUpdated = () => {
+      fetchUnreadCount();
+    };
+
+    fetchUnreadCount();
+
+    window.addEventListener(
+      "unread-count-updated",
+      handleUnreadCountUpdated
+    );
+
+    return () => {
+      window.removeEventListener(
+        "unread-count-updated",
+        handleUnreadCountUpdated
+      );
+    };
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("saraha_token");
@@ -85,7 +120,14 @@ const DashboardLayout = ({
                 }
               >
                 <Icon size={19} />
-                {item.label}
+
+                <span>{item.label}</span>
+
+                {item.path === "/inbox" && unreadCount > 0 && (
+                  <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-semibold text-white">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
               </NavLink>
             );
           })}

@@ -51,7 +51,9 @@ function InboxPage() {
             ? { ...message, isRead: true }
             : message
         )
+
       );
+      window.dispatchEvent(new Event("unread-count-updated"));
 
       toast.success("Message marked as read");
     } catch {

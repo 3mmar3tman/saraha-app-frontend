@@ -7,6 +7,12 @@ export interface MessageSender {
   name: string;
   profilePicture: string | null;
 }
+// Message receiver
+export interface MessageReceiver {
+  _id: string;
+  name: string;
+  profilePicture: string | null;
+}
 
 // Message
 export interface Message {
@@ -18,6 +24,15 @@ export interface Message {
   createdAt: string;
 }
 
+// Sent message
+export interface SentMessage {
+  _id: string;
+  sender: string;
+  receiver: MessageReceiver;
+  content: string;
+  isRead: boolean;
+  createdAt: string;
+}
 // Pagination
 export interface MessagePagination {
   currentPage: number;
@@ -34,6 +49,13 @@ export interface GetMessagesResponse {
   pagination: MessagePagination;
   results: number;
   data: Message[];
+}
+// Get sent messages response
+export interface GetSentMessagesResponse {
+  success: boolean;
+  pagination: MessagePagination;
+  results: number;
+  data: SentMessage[];
 }
 
 // Get received messages
@@ -60,6 +82,79 @@ export const markMessageAsRead = async (
 ): Promise<MarkMessageAsReadResponse> => {
   const response = await api.patch<MarkMessageAsReadResponse>(
     `/messages/${messageId}/read`
+  );
+
+  return response.data;
+};
+
+export interface UnreadMessagesCountResponse {
+  success: boolean;
+  unreadCount: number;
+}
+
+export const getUnreadMessagesCount =
+  async (): Promise<UnreadMessagesCountResponse> => {
+    const response = await api.get<UnreadMessagesCountResponse>(
+      "/messages/unread-count"
+    );
+
+    return response.data;
+  };
+
+  // Get sent messages
+export const getSentMessages = async (
+  page = 1,
+  limit = 10
+): Promise<GetSentMessagesResponse> => {
+  const response = await api.get<GetSentMessagesResponse>(
+    `/messages/sent-messages?page=${page}&limit=${limit}`
+  );
+
+  return response.data;
+};
+
+// Send message request
+export interface SendMessageData {
+  receiverId: string;
+  content: string;
+}
+
+// Send message response
+export interface SendMessageResponse {
+  success: boolean;
+  message: string;
+  data: SentMessage;
+}
+
+// Send message
+export const sendMessage = async (
+  data: SendMessageData
+): Promise<SendMessageResponse> => {
+  const response = await api.post<SendMessageResponse>(
+    "/messages",
+    data
+  );
+
+  return response.data;
+};
+
+export interface SearchUser {
+  _id: string;
+  name: string;
+  profilePicture: string | null;
+}
+
+export interface SearchUsersResponse {
+  success: boolean;
+  results: number;
+  data: SearchUser[];
+}
+
+export const searchUsers = async (
+  name: string
+): Promise<SearchUsersResponse> => {
+  const response = await api.get<SearchUsersResponse>(
+    `/auth/search?name=${encodeURIComponent(name)}`
   );
 
   return response.data;
