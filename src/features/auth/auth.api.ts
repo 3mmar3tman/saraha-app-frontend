@@ -104,6 +104,28 @@ export const updateProfile = async (
   return response.data;
 };
 
+// Change Password
+export interface ChangePasswordData {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+export interface ChangePasswordResponse {
+  success: boolean;
+  message: string;
+}
+
+export const changePassword = async (
+  data: ChangePasswordData
+): Promise<ChangePasswordResponse> => {
+  const response = await api.patch<ChangePasswordResponse>(
+    "/auth/change-password",
+    data
+  );
+
+  return response.data;
+};
 
 export interface UploadProfilePictureResponse {
   success: boolean;

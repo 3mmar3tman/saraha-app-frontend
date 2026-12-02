@@ -15,6 +15,7 @@ import ProfilePage from "../features/profile/ProfilePage";
 import InboxPage from "../features/messages/InboxPage";
 import SentMessagesPage from "../features/messages/SentMessagesPage";
 import SendMessagePage from "../features/messages/SendMessagePage";
+import SettingsPage from "../features/settings/SettingsPage";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -33,6 +34,7 @@ function AppRoutes() {
             <Route path="/inbox" element={<InboxPage />} />
             <Route path="/sent-messages" element={<SentMessagesPage />} />
             <Route path="/send-message" element={<SendMessagePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
         </Route>
 
         {/* Default Route */}
