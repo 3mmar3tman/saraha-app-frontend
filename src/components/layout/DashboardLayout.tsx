@@ -16,6 +16,8 @@ import {
   Sun,
   Moon,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 
 interface DashboardLayoutProps {
@@ -44,6 +46,7 @@ const DashboardLayout = ({
   const user = useAppSelector((state) => state.auth.user);
 
   const [unreadCount, setUnreadCount] = useState(0);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     const fetchUnreadCount = async () => {
@@ -61,10 +64,7 @@ const DashboardLayout = ({
 
     fetchUnreadCount();
 
-    window.addEventListener(
-      "unread-count-updated",
-      handleUnreadCountUpdated
-    );
+    window.addEventListener("unread-count-updated", handleUnreadCountUpdated);
 
     return () => {
       window.removeEventListener(
@@ -74,21 +74,32 @@ const DashboardLayout = ({
     };
   }, []);
 
+  // Prevent background scrolling while mobile sidebar is open.
+  useEffect(() => {
+    document.body.style.overflow = isSidebarOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isSidebarOpen]);
+
   const handleLogout = () => {
     localStorage.removeItem("saraha_token");
     dispatch(logout());
+    setIsSidebarOpen(false);
     navigate("/login", { replace: true });
   };
 
+  const closeSidebar = () => setIsSidebarOpen(false);
+
   const userInitial = user?.name?.charAt(0).toUpperCase() || "U";
 
-  return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-[#0b0b12] dark:text-white">
-      {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#11111b] lg:block">
-        {/* Logo */}
-        <div className="mb-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600 text-white">
+  const sidebarContent = (
+    <>
+      {/* Logo */}
+      <div className="mb-10 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white">
             <MessageCircle size={23} />
           </div>
 
@@ -97,87 +108,139 @@ const DashboardLayout = ({
           </span>
         </div>
 
-        <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Menu
-        </p>
+        {/* Close button - mobile/tablet */}
+        <button
+          onClick={closeSidebar}
+          aria-label="Close menu"
+          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/5 lg:hidden"
+        >
+          <X size={21} />
+        </button>
+      </div>
 
-        {/* Navigation */}
-        <nav className="space-y-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
+      <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
+        Menu
+      </p>
 
-            return (
-              <NavLink
-                key={item.label}
-                to={item.path}
-                end={item.path === "/dashboard"}
-                className={({ isActive }) =>
-                  `flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                    isActive
-                      ? "bg-purple-600 text-white shadow-lg shadow-purple-600/20"
-                      : "text-slate-500 hover:bg-slate-100 hover:text-purple-600 dark:text-slate-400 dark:hover:bg-white/5"
-                  }`
-                }
-              >
-                <Icon size={19} />
+      {/* Navigation */}
+      <nav className="space-y-2">
+        {navItems.map((item) => {
+          const Icon = item.icon;
 
-                <span>{item.label}</span>
+          return (
+            <NavLink
+              key={item.label}
+              to={item.path}
+              end={item.path === "/dashboard"}
+              onClick={closeSidebar}
+              className={({ isActive }) =>
+                `flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-purple-600 text-white shadow-lg shadow-purple-600/20"
+                    : "text-slate-500 hover:bg-slate-100 hover:text-purple-600 dark:text-slate-400 dark:hover:bg-white/5"
+                }`
+              }
+            >
+              <Icon size={19} className="shrink-0" />
 
-                {item.path === "/inbox" && unreadCount > 0 && (
-                  <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-semibold text-white">
-                    {unreadCount > 99 ? "99+" : unreadCount}
-                  </span>
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
+              <span>{item.label}</span>
 
-        {/* Logout */}
-        <div className="absolute bottom-6 left-6 right-6">
-          <button
-            onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-500 hover:bg-red-50 hover:text-red-500 dark:text-slate-400 dark:hover:bg-red-500/10"
-          >
-            <LogOut size={19} />
-            Logout
-          </button>
-        </div>
+              {item.path === "/inbox" && unreadCount > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-semibold text-white">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      {/* Logout */}
+      <div className="absolute bottom-6 left-6 right-6">
+        <button
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-500 transition hover:bg-red-50 hover:text-red-500 dark:text-slate-400 dark:hover:bg-red-500/10"
+        >
+          <LogOut size={19} />
+          Logout
+        </button>
+      </div>
+    </>
+  );
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 transition-colors dark:bg-[#0b0b12] dark:text-white">
+      {/* Desktop Sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-[#11111b] lg:block">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile/Tablet Overlay */}
+      {isSidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close sidebar overlay"
+          onClick={closeSidebar}
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
+      {/* Mobile/Tablet Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] border-r border-slate-200 bg-white p-6 shadow-2xl transition-transform duration-300 dark:border-white/10 dark:bg-[#11111b] lg:hidden ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {sidebarContent}
       </aside>
 
       {/* Main Content */}
-      <main className="lg:pl-64">
+      <main className="min-h-screen lg:pl-64">
         {/* Header */}
-        <header className="sticky top-0 z-10 flex h-20 items-center justify-between border-b border-slate-200 bg-white/80 px-5 backdrop-blur-xl dark:border-white/10 dark:bg-[#11111b]/80 sm:px-8">
-          <div>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Welcome back,
-            </p>
+        <header className="sticky top-0 z-20 flex min-h-20 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#11111b]/90 sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            {/* Menu button */}
+            <button
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={isSidebarOpen}
+              className="shrink-0 rounded-xl border border-slate-200 p-2.5 transition hover:bg-slate-100 dark:border-white/10 dark:hover:bg-white/5 lg:hidden"
+            >
+              <Menu size={20} />
+            </button>
 
-            <h2 className="font-semibold">
-              {user?.name || "User"} 👋
-            </h2>
+            <div className="min-w-0">
+              <p className="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+                Welcome back,
+              </p>
+
+              <h2 className="truncate text-sm font-semibold sm:text-base">
+                {user?.name || "User"} 👋
+              </h2>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {/* Theme Toggle */}
             <button
               onClick={onToggleTheme}
               aria-label="Toggle theme"
-              className="rounded-xl border border-slate-200 p-2.5 hover:bg-slate-100 dark:border-white/10 dark:hover:bg-white/5"
+              className="rounded-xl border border-slate-200 p-2.5 transition hover:bg-slate-100 dark:border-white/10 dark:hover:bg-white/5"
             >
               {isDark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
 
             {/* User Avatar */}
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 font-semibold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 sm:h-10 sm:w-10">
               {userInitial}
             </div>
           </div>
         </header>
 
         {/* Page Content */}
-        <div className="p-5 sm:p-8">{children}</div>
+        <div className="w-full min-w-0 p-4 sm:p-6 lg:p-8">
+          {children}
+        </div>
       </main>
     </div>
   );

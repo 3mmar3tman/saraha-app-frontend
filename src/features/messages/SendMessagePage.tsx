@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
 import { Send, Search, UserRound, X } from "lucide-react";
@@ -108,44 +109,46 @@ function SendMessagePage() {
       isDark={isDark}
       onToggleTheme={() => setIsDark((prev) => !prev)}
     >
-      <div className="mx-auto max-w-2xl space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+      <div className="mx-auto w-full min-w-0 max-w-2xl space-y-5 sm:space-y-6">
+        {/* Page Header */}
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
             Send a Message
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
             Send an anonymous message to another user.
           </p>
         </div>
 
+        {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800"
+          className="min-w-0 space-y-5 rounded-2xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800 sm:space-y-6 sm:p-6"
         >
           {/* Recipient Search */}
-          <div>
+          <div className="min-w-0">
             <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
               Recipient
             </label>
 
             {selectedUser ? (
-              <div className="flex items-center justify-between rounded-lg border border-purple-300 bg-purple-50 p-3 dark:border-purple-700 dark:bg-purple-900/20">
-                <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-purple-300 bg-purple-50 p-3 dark:border-purple-700 dark:bg-purple-900/20">
+                <div className="flex min-w-0 items-center gap-3">
                   {selectedUser.profilePicture ? (
                     <img
                       src={`${import.meta.env.VITE_API_URL}${selectedUser.profilePicture}`}
                       alt={selectedUser.name}
-                      className="h-11 w-11 rounded-full object-cover"
+                      className="h-10 w-10 shrink-0 rounded-full object-cover sm:h-11 sm:w-11"
                     />
                   ) : (
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-800 dark:text-purple-200">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple-100 text-purple-600 dark:bg-purple-800 dark:text-purple-200 sm:h-11 sm:w-11">
                       <UserRound size={22} />
                     </div>
                   )}
 
-                  <div>
-                    <p className="font-medium text-gray-900 dark:text-white">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-gray-900 dark:text-white sm:text-base">
                       {selectedUser.name}
                     </p>
                     <p className="text-xs text-green-600 dark:text-green-400">
@@ -157,14 +160,14 @@ function SendMessagePage() {
                 <button
                   type="button"
                   onClick={handleRemoveUser}
-                  className="rounded-lg p-2 text-gray-500 transition hover:bg-purple-100 hover:text-red-500 dark:hover:bg-purple-800"
+                  className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-purple-100 hover:text-red-500 dark:hover:bg-purple-800"
                   aria-label="Remove recipient"
                 >
                   <X size={18} />
                 </button>
               </div>
             ) : (
-              <div className="relative">
+              <div className="relative min-w-0">
                 <div className="relative">
                   <Search
                     size={18}
@@ -176,7 +179,7 @@ function SendMessagePage() {
                     value={searchTerm}
                     onChange={(event) => setSearchTerm(event.target.value)}
                     placeholder="Search users by name..."
-                    className="w-full rounded-lg border border-gray-300 bg-transparent py-3 pl-10 pr-4 text-sm text-gray-900 outline-none focus:border-purple-500 dark:border-gray-600 dark:text-white"
+                    className="w-full min-w-0 rounded-lg border border-gray-300 bg-transparent py-3 pl-10 pr-3 text-sm text-gray-900 outline-none transition focus:border-purple-500 dark:border-gray-600 dark:text-white sm:pr-4"
                   />
                 </div>
 
@@ -202,27 +205,27 @@ function SendMessagePage() {
                   )}
 
                 {users.length > 0 && (
-                  <div className="mt-2 max-h-60 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
+                  <div className="mt-2 max-h-60 overflow-y-auto overscroll-contain rounded-lg border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
                     {users.map((user) => (
                       <button
                         key={user._id}
                         type="button"
                         onClick={() => handleSelectUser(user)}
-                        className="flex w-full items-center gap-3 border-b border-gray-100 p-3 text-left transition last:border-b-0 hover:bg-purple-50 dark:border-gray-700 dark:hover:bg-gray-700"
+                        className="flex w-full min-w-0 items-center gap-3 border-b border-gray-100 p-3 text-left transition last:border-b-0 hover:bg-purple-50 dark:border-gray-700 dark:hover:bg-gray-700"
                       >
                         {user.profilePicture ? (
                           <img
                             src={`${import.meta.env.VITE_API_URL}${user.profilePicture}`}
                             alt={user.name}
-                            className="h-10 w-10 rounded-full object-cover"
+                            className="h-10 w-10 shrink-0 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-300">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-300">
                             <UserRound size={20} />
                           </div>
                         )}
 
-                        <span className="text-sm font-medium text-gray-900 dark:text-white">
+                        <span className="min-w-0 truncate text-sm font-medium text-gray-900 dark:text-white">
                           {user.name}
                         </span>
                       </button>
@@ -234,7 +237,7 @@ function SendMessagePage() {
           </div>
 
           {/* Message */}
-          <div>
+          <div className="min-w-0">
             <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-200">
               Your Message
             </label>
@@ -245,7 +248,7 @@ function SendMessagePage() {
               placeholder="Write your anonymous message..."
               rows={6}
               maxLength={2000}
-              className="w-full resize-none rounded-lg border border-gray-300 bg-transparent px-4 py-3 text-sm text-gray-900 outline-none focus:border-purple-500 dark:border-gray-600 dark:text-white"
+              className="w-full min-w-0 resize-y rounded-lg border border-gray-300 bg-transparent px-3 py-3 text-sm leading-relaxed text-gray-900 outline-none transition focus:border-purple-500 dark:border-gray-600 dark:text-white sm:px-4"
             />
 
             <p className="mt-1 text-right text-xs text-gray-400">
@@ -257,7 +260,7 @@ function SendMessagePage() {
           <button
             type="submit"
             disabled={loading || !selectedUser || !content.trim()}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-purple-600 px-4 py-3 font-medium text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-purple-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
           >
             <Send size={18} />
             {loading ? "Sending..." : "Send Message"}

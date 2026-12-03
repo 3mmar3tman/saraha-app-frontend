@@ -45,7 +45,7 @@ npm install
 
 Create a `.env` file in the root directory:
 
-VITE_API_URL=http://localhost:3000
+VITE_API_URL=https://saraha-app-backend-seven.vercel.app.
 
 ### 5. Run the development server
 

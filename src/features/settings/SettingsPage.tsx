@@ -101,37 +101,40 @@ const SettingsPage = () => {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="mx-auto w-full min-w-0 max-w-3xl space-y-5 sm:space-y-8">
       {/* Page Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+      <div className="min-w-0">
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
           Settings
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
           Manage your account security and preferences.
         </p>
       </div>
 
       {/* Change Password */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-100 p-3 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
+      <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+        <div className="mb-5 flex min-w-0 items-center gap-3 sm:mb-6">
+          <div className="shrink-0 rounded-xl bg-indigo-100 p-2.5 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 sm:p-3">
             <LockKeyhole size={22} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-semibold text-gray-900 dark:text-white">
               Change Password
             </h2>
 
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
               Update your account password.
             </p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="min-w-0 space-y-4 sm:space-y-5"
+        >
           {(
             [
               {
@@ -148,7 +151,7 @@ const SettingsPage = () => {
               },
             ] as const
           ).map((field) => (
-            <div key={field.name}>
+            <div key={field.name} className="min-w-0">
               <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                 {field.label}
               </label>
@@ -157,12 +160,12 @@ const SettingsPage = () => {
                 type="password"
                 autoComplete="new-password"
                 {...register(field.name)}
-                className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                className="w-full min-w-0 rounded-xl border border-gray-300 bg-white px-3 py-3 text-sm text-gray-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-gray-600 dark:bg-gray-900 dark:text-white sm:px-4"
                 placeholder={`Enter ${field.label.toLowerCase()}`}
               />
 
               {errors[field.name] && (
-                <p className="mt-1 text-sm text-red-500">
+                <p className="mt-1 break-words text-sm text-red-500">
                   {errors[field.name]?.message}
                 </p>
               )}
@@ -172,7 +175,7 @@ const SettingsPage = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {isSubmitting ? (
               <>
@@ -187,30 +190,30 @@ const SettingsPage = () => {
       </section>
 
       {/* Account Security */}
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="rounded-xl bg-emerald-100 p-3 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400">
+      <section className="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800 sm:p-6">
+        <div className="mb-5 flex min-w-0 items-center gap-3 sm:mb-6">
+          <div className="shrink-0 rounded-xl bg-emerald-100 p-2.5 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400 sm:p-3">
             <ShieldCheck size={22} />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className="font-semibold text-gray-900 dark:text-white">
               Account Security
             </h2>
 
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm leading-relaxed text-gray-500 dark:text-gray-400">
               Manage your active sessions and account security.
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <h3 className="font-medium text-gray-900 dark:text-white">
               Logout from all devices
             </h3>
 
-            <p className="mt-1 max-w-md text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 max-w-md text-sm leading-relaxed text-gray-500 dark:text-gray-400">
               Sign out of your account on all devices. You will need to
               login again to continue.
             </p>
@@ -220,7 +223,7 @@ const SettingsPage = () => {
             type="button"
             onClick={handleLogoutAllDevices}
             disabled={isLoggingOutAll}
-            className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-red-300 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-500/40 dark:text-red-400 dark:hover:bg-red-500/10"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-red-300 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-500/40 dark:text-red-400 dark:hover:bg-red-500/10 sm:w-auto"
           >
             {isLoggingOutAll ? (
               <>

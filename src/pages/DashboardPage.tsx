@@ -225,46 +225,46 @@ function DashboardPage() {
 
   return (
     <DashboardLayout isDark={isDark} onToggleTheme={handleToggleTheme}>
-      <div className="space-y-8">
+      <div className="w-full min-w-0 space-y-6 sm:space-y-8">
         {/* Welcome */}
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
             Welcome back, {user?.name || "User"}!
           </h1>
 
-          <p className="mt-2 text-slate-500 dark:text-slate-400">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 sm:text-base">
             Here's what's happening with your Sarahah account.
           </p>
         </div>
 
         {/* Statistics */}
-        <section>
-          <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+        <section className="min-w-0">
+          <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
             Message Statistics
           </h2>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             {statCards.map((card) => {
               const Icon = card.icon;
 
               return (
                 <div
                   key={card.title}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5"
                 >
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <div className="flex min-w-0 items-start justify-between gap-2">
+                    <p className="min-w-0 text-xs font-medium text-slate-500 dark:text-slate-400 sm:text-sm">
                       {card.title}
                     </p>
 
-                    <div className={`rounded-lg p-3 ${card.color}`}>
-                      <Icon size={21} />
+                    <div className={`shrink-0 rounded-lg p-2 sm:p-3 ${card.color}`}>
+                      <Icon size={19} className="sm:h-[21px] sm:w-[21px]" />
                     </div>
                   </div>
 
-                  <p className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">
+                  <p className="mt-3 text-2xl font-bold text-slate-900 dark:text-white sm:mt-4 sm:text-3xl">
                     {isLoading ? (
-                      <Loader2 className="animate-spin" size={25} />
+                      <Loader2 className="animate-spin" size={23} />
                     ) : (
                       card.value
                     )}
@@ -276,27 +276,27 @@ function DashboardPage() {
         </section>
 
         {/* Message Activity Chart */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+        <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div className="mb-5 sm:mb-6">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
               Message Activity
             </h2>
 
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
               Your sent and received messages over the last 7 days.
             </p>
           </div>
 
           {isLoading ? (
-            <div className="flex h-72 items-center justify-center">
+            <div className="flex h-64 items-center justify-center sm:h-72">
               <Loader2 className="animate-spin text-indigo-600" size={30} />
             </div>
           ) : (
-            <div className="h-72 w-full">
+            <div className="h-64 w-full min-w-0 sm:h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={chartData}
-                  margin={{ top: 10, right: 15, left: -15, bottom: 5 }}
+                  margin={{ top: 10, right: 5, left: -25, bottom: 5 }}
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
@@ -305,14 +305,24 @@ function DashboardPage() {
 
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: isDark ? "#cbd5e1" : "#64748b", fontSize: 12 }}
+                    tick={{
+                      fill: isDark ? "#cbd5e1" : "#64748b",
+                      fontSize: 10,
+                    }}
                     axisLine={{ stroke: isDark ? "#475569" : "#cbd5e1" }}
+                    tickLine={false}
+                    tickMargin={8}
                   />
 
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fill: isDark ? "#cbd5e1" : "#64748b", fontSize: 12 }}
+                    width={35}
+                    tick={{
+                      fill: isDark ? "#cbd5e1" : "#64748b",
+                      fontSize: 11,
+                    }}
                     axisLine={false}
+                    tickLine={false}
                   />
 
                   <Tooltip
@@ -321,10 +331,16 @@ function DashboardPage() {
                       border: `1px solid ${isDark ? "#334155" : "#e2e8f0"}`,
                       borderRadius: "10px",
                       color: isDark ? "#ffffff" : "#0f172a",
+                      fontSize: "12px",
                     }}
                   />
 
-                  <Legend />
+                  <Legend
+                    wrapperStyle={{
+                      fontSize: "12px",
+                      paddingTop: "8px",
+                    }}
+                  />
 
                   <Line
                     type="monotone"
@@ -332,8 +348,8 @@ function DashboardPage() {
                     name="Received"
                     stroke="#3b82f6"
                     strokeWidth={3}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
+                    dot={{ r: 3 }}
+                    activeDot={{ r: 5 }}
                   />
 
                   <Line
@@ -342,8 +358,8 @@ function DashboardPage() {
                     name="Sent"
                     stroke="#8b5cf6"
                     strokeWidth={3}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
+                    dot={{ r: 3 }}
+                    activeDot={{ r: 5 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -352,104 +368,108 @@ function DashboardPage() {
         </section>
 
         {/* Reading Progress */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-4 flex items-center justify-between">
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
+        <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                 Message Reading Progress
               </h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                 Percentage of your received messages that have been read.
               </p>
             </div>
 
-            <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
+            <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400 sm:shrink-0">
               {isLoading ? "..." : `${readPercentage}%`}
             </span>
           </div>
 
-          <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+          <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
               className="h-full rounded-full bg-indigo-600 transition-all duration-500"
               style={{ width: `${readPercentage}%` }}
             />
           </div>
 
-          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
             {stats.read} of {stats.received} messages read
           </p>
         </section>
 
         {/* Quick Actions */}
-        <section>
-          <h2 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">
+        <section className="min-w-0">
+          <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-white sm:text-lg">
             Quick Actions
           </h2>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
             <button
               onClick={() => navigate("/inbox")}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-5"
             >
-              <div className="flex items-center gap-4">
-                <div className="rounded-lg bg-blue-100 p-3 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                <div className="shrink-0 rounded-lg bg-blue-100 p-2.5 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400 sm:p-3">
                   <Inbox size={22} />
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white sm:text-base">
                     Open Inbox
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                     Check your received messages
                   </p>
                 </div>
               </div>
 
-              <ArrowRight size={20} className="text-slate-400" />
+              <ArrowRight size={19} className="shrink-0 text-slate-400" />
             </button>
 
             <button
               onClick={() => navigate("/send-message")}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 text-left transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 sm:p-5"
             >
-              <div className="flex items-center gap-4">
-                <div className="rounded-lg bg-indigo-100 p-3 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                <div className="shrink-0 rounded-lg bg-indigo-100 p-2.5 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400 sm:p-3">
                   <Send size={22} />
                 </div>
 
-                <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white sm:text-base">
                     Send Message
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                     Send a message to someone
                   </p>
                 </div>
               </div>
 
-              <ArrowRight size={20} className="text-slate-400" />
+              <ArrowRight size={19} className="shrink-0 text-slate-400" />
             </button>
           </div>
         </section>
 
         {/* Recent Messages */}
-        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="mb-5 flex items-center justify-between">
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
+        <section className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <div className="mb-5 flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                 Recent Messages
               </h2>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                 Your latest received messages.
               </p>
             </div>
 
             <button
               onClick={() => navigate("/inbox")}
-              className="flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="flex shrink-0 items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 sm:text-sm"
             >
-              View All <ArrowRight size={16} />
+              View All <ArrowRight size={15} />
             </button>
           </div>
 
@@ -463,10 +483,12 @@ function DashboardPage() {
                 className="mx-auto mb-3 text-slate-400"
                 size={35}
               />
+
               <p className="font-medium text-slate-700 dark:text-slate-300">
                 No messages yet
               </p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                 Your received messages will appear here.
               </p>
             </div>
@@ -475,25 +497,25 @@ function DashboardPage() {
               {recentMessages.map((message) => (
                 <div
                   key={message._id}
-                  className="flex items-center justify-between gap-4 py-4"
+                  className="flex min-w-0 flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
                       {message.sender?.name?.charAt(0).toUpperCase() || "U"}
                     </div>
 
-                    <div className="min-w-0">
-                      <p className="font-medium text-slate-900 dark:text-white">
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
                         {message.sender?.name || "Unknown User"}
                       </p>
 
-                      <p className="truncate text-sm text-slate-500 dark:text-slate-400">
+                      <p className="mt-1 break-words text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                         {message.content}
                       </p>
                     </div>
                   </div>
 
-                  <div className="shrink-0 text-right">
+                  <div className="flex shrink-0 items-center justify-between gap-3 sm:flex-col sm:items-end">
                     <span
                       className={`rounded-full px-2 py-1 text-xs ${
                         message.isRead
@@ -504,7 +526,7 @@ function DashboardPage() {
                       {message.isRead ? "Read" : "Unread"}
                     </span>
 
-                    <p className="mt-2 text-xs text-slate-400">
+                    <p className="text-xs text-slate-400">
                       {new Date(message.createdAt).toLocaleDateString()}
                     </p>
                   </div>
