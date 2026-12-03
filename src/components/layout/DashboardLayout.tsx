@@ -47,6 +47,7 @@ const DashboardLayout = ({
 
   const [unreadCount, setUnreadCount] = useState(0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
     const fetchUnreadCount = async () => {
@@ -73,6 +74,11 @@ const DashboardLayout = ({
       );
     };
   }, []);
+
+  // Reset image error when the user's profile picture changes.
+  useEffect(() => {
+    setImageError(false);
+  }, [user?.profilePicture]);
 
   // Prevent background scrolling while mobile sidebar is open.
   useEffect(() => {
@@ -231,9 +237,21 @@ const DashboardLayout = ({
             </button>
 
             {/* User Avatar */}
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100 text-sm font-semibold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 sm:h-10 sm:w-10">
-              {userInitial}
-            </div>
+            {/* User Avatar */}
+<div className="h-9 w-9 shrink-0 overflow-hidden rounded-full bg-purple-100 dark:bg-purple-500/20 sm:h-10 sm:w-10">
+  {user?.profilePicture && !imageError ? (
+    <img
+      src={user.profilePicture}
+      alt={user.name || "User"}
+      className="block h-full w-full rounded-full object-cover object-center"
+      onError={() => setImageError(true)}
+    />
+  ) : (
+    <div className="flex h-full w-full items-center justify-center text-sm font-semibold text-purple-700 dark:text-purple-300">
+      {userInitial}
+    </div>
+  )}
+</div>
           </div>
         </header>
 

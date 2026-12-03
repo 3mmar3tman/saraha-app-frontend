@@ -18,6 +18,7 @@ function ProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [profileImageError, setProfileImageError] = useState(false);
 
   const [name, setName] = useState(user?.name || "");
   const [age, setAge] = useState(
@@ -34,6 +35,11 @@ function ProfilePage() {
     setName(user?.name || "");
     setAge(user?.age !== undefined ? String(user.age) : "");
   }, [user]);
+
+  // Reset image error when profile picture changes
+  useEffect(() => {
+    setProfileImageError(false);
+  }, [user?.profilePicture]);
 
   const handleToggleTheme = () => {
     setIsDark((prev) => !prev);
@@ -116,7 +122,6 @@ function ProfilePage() {
   };
 
   const userInitial = user?.name?.charAt(0).toUpperCase() || "U";
-  const apiUrl = import.meta.env.VITE_API_URL;
 
   return (
     <DashboardLayout
@@ -140,14 +145,15 @@ function ProfilePage() {
           {/* Profile Header */}
           <div className="mb-7 flex min-w-0 flex-col items-center text-center sm:mb-8">
             <div className="group relative">
-              {user?.profilePicture ? (
+              {user?.profilePicture && !profileImageError ? (
                 <img
-                  src={`${apiUrl}${user.profilePicture}`}
-                  alt="Profile"
-                  className="h-20 w-20 rounded-full border-4 border-slate-100 object-cover dark:border-slate-800 sm:h-24 sm:w-24"
+                  src={user.profilePicture}
+                  alt={user.name || "Profile"}
+                  onError={() => setProfileImageError(true)}
+                  className="block h-20 w-20 rounded-full border-4 border-slate-100 object-cover object-center dark:border-slate-800 sm:h-24 sm:w-24"
                 />
               ) : (
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-purple-100 text-2xl font-bold text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 sm:h-24 sm:w-24 sm:text-3xl">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full border-4 border-slate-100 bg-purple-100 text-2xl font-bold text-purple-700 dark:border-slate-800 dark:bg-purple-500/20 dark:text-purple-300 sm:h-24 sm:w-24 sm:text-3xl">
                   {userInitial}
                 </div>
               )}
@@ -162,7 +168,7 @@ function ProfilePage() {
 
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
                   disabled={isUploading}
                   onChange={handleUploadPicture}
