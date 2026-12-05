@@ -118,16 +118,13 @@ https://github.com/3mmar3tman/saraha-backend
 ##  Screenshots
 
 
-## 📸 Screenshots
+## Screenshots
 
 ### Sign In
 ![Sign In](./screenshots/signIn.png)
 
 ### Dashboard
 ![Dashboard](./screenshots/dashboard.png)
-
-### Dashboard Chart
-![Chart](./screenshots/chart.png)
 
 ### Inbox
 ![Inbox](./screenshots/inbox.png)
@@ -143,9 +140,6 @@ https://github.com/3mmar3tman/saraha-backend
 
 ### Logout
 ![Logout](./screenshots/logOut.png)
-
-### Additional Screenshot
-![Additional Screenshot](./screenshots/Screenshot%20(94).png)
 
 
 ##  API Documentation
