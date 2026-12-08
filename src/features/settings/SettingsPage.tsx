@@ -13,7 +13,8 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { useAppDispatch } from "../../app/hooks";
-import { logout } from "../auth/authSlice";
+import { setToken } from "../auth/authSlice";
+import { clearAuthSession } from "../auth/session";
 
 import {
   changePassword,
@@ -67,6 +68,13 @@ const SettingsPage = () => {
 
       const response = await changePassword(data);
 
+      // The server rotates the session version and returns a fresh token so
+      // this device stays logged in while every other device is signed out.
+      if (response.token) {
+        localStorage.setItem("saraha_token", response.token);
+        dispatch(setToken(response.token));
+      }
+
       toast.success(response.message);
       reset();
     } catch (error: any) {
@@ -85,8 +93,7 @@ const SettingsPage = () => {
 
       const response = await logoutAllDevices();
 
-      localStorage.removeItem("saraha_token");
-      dispatch(logout());
+      clearAuthSession();
 
       toast.success(response.message);
       navigate("/login", { replace: true });

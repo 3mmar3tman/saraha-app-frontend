@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { logout } from "../../features/auth/authSlice";
+import { useAppSelector } from "../../app/hooks";
+import { clearAuthSession } from "../../features/auth/session";
 import { getUnreadMessagesCount } from "../../features/messages/messages.api";
 
 import {
@@ -40,7 +40,6 @@ const DashboardLayout = ({
   isDark,
   onToggleTheme,
 }: DashboardLayoutProps) => {
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const user = useAppSelector((state) => state.auth.user);
@@ -90,8 +89,7 @@ const DashboardLayout = ({
   }, [isSidebarOpen]);
 
   const handleLogout = () => {
-    localStorage.removeItem("saraha_token");
-    dispatch(logout());
+    clearAuthSession();
     setIsSidebarOpen(false);
     navigate("/login", { replace: true });
   };

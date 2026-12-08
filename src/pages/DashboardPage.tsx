@@ -27,7 +27,7 @@ import {
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import DashboardLayout from "../components/layout/DashboardLayout";
 import { getCurrentUser } from "../features/auth/auth.api";
-import { logout, setUser } from "../features/auth/authSlice";
+import { setUser } from "../features/auth/authSlice";
 
 import {
   getMyMessages,
@@ -81,19 +81,17 @@ function DashboardPage() {
         const response = await getCurrentUser();
         dispatch(setUser(response.data));
       } catch (error) {
+        // The global Axios interceptor clears the session and redirects on 401.
         if (axios.isAxiosError(error) && error.response?.status === 401) {
-          localStorage.removeItem("saraha_token");
-          dispatch(logout());
-          navigate("/login", { replace: true });
-          toast.error("Session expired. Please login again.");
-        } else {
-          toast.error("Failed to load your profile.");
+          return;
         }
+
+        toast.error("Failed to load your profile.");
       }
     };
 
     fetchCurrentUser();
-  }, [token, dispatch, navigate]);
+  }, [token, dispatch]);
 
   // Fetch dashboard data
   useEffect(() => {
@@ -162,21 +160,19 @@ function DashboardPage() {
 
         setChartData(days);
       } catch (error) {
+        // The global Axios interceptor clears the session and redirects on 401.
         if (axios.isAxiosError(error) && error.response?.status === 401) {
-          localStorage.removeItem("saraha_token");
-          dispatch(logout());
-          navigate("/login", { replace: true });
-          toast.error("Session expired. Please login again.");
-        } else {
-          toast.error("Failed to load dashboard data.");
+          return;
         }
+
+        toast.error("Failed to load dashboard data.");
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchDashboardData();
-  }, [token, dispatch, navigate]);
+  }, [token, dispatch]);
 
   // Dark mode
   useEffect(() => {

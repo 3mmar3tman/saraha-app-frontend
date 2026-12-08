@@ -114,6 +114,7 @@ export interface ChangePasswordData {
 export interface ChangePasswordResponse {
   success: boolean;
   message: string;
+  token: string;
 }
 
 export const changePassword = async (
