@@ -496,13 +496,13 @@ function DashboardPage() {
                   className="flex min-w-0 flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
-                      {message.sender?.name?.charAt(0).toUpperCase() || "U"}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400">
+                      <MessageCircle size={18} />
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
-                        {message.sender?.name || "Unknown User"}
+                        Anonymous
                       </p>
 
                       <p className="mt-1 break-words text-xs text-slate-500 dark:text-slate-400 sm:text-sm">

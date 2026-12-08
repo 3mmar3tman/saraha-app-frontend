@@ -1,12 +1,6 @@
 
 import api from "../../api/axios";
 
-// Message sender
-export interface MessageSender {
-  _id: string;
-  name: string;
-  profilePicture: string | null;
-}
 // Message receiver
 export interface MessageReceiver {
   _id: string;
@@ -14,11 +8,9 @@ export interface MessageReceiver {
   profilePicture: string | null;
 }
 
-// Message
+// Received message (anonymous: sender and receiver are never exposed)
 export interface Message {
   _id: string;
-  sender: MessageSender;
-  receiver: string;
   content: string;
   isRead: boolean;
   createdAt: string;
